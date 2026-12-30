@@ -20,6 +20,12 @@
 
 ---
 
+## 下载安装
+
+Windows 用户可直接前往 [Releases 页面](https://github.com/8719zc/piaoprint/releases/latest) 下载最新版本的 **`票印通-v1.1.2-Setup-x64.exe`** 安装包，双击即可安装使用（离线本地解析，保护发票隐私）。
+
+---
+
 ## 核心特性
 
 ### 1. 全渠道混合导入（本地 + 链接 + 剪贴板）
