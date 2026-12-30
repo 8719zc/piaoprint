@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- 主印章朱砂红渐变 -->
+    <linearGradient id="bgGrad" x1="56" y1="36" x2="456" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E25C3D" />
+      <stop offset="52%" stop-color="#C84329" />
+      <stop offset="100%" stop-color="#972414" />
+    </linearGradient>
+
+    <!-- 左上柔和光泽 -->
+    <radialGradient id="topGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(152 102) rotate(48) scale(340 280)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 票据柔和投影 -->
+    <filter id="paperShadow" x="70" y="106" width="372" height="346" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#5A1006" flood-opacity="0.34" />
+    </filter>
+
+    <!-- 票面暖白微渐变 -->
+    <linearGradient id="paperGrad" x1="120" y1="138" x2="388" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F6F9FC" />
+    </linearGradient>
+
+    <!-- 财务靛青主标色 -->
+    <linearGradient id="indigoGrad" x1="156" y1="184" x2="286" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E4B8F" />
+      <stop offset="100%" stop-color="#2B65BD" />
+    </linearGradient>
+
+    <!-- 核验圆印渐变 -->
+    <linearGradient id="stampGrad" x1="292" y1="306" x2="362" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E05739" />
+      <stop offset="100%" stop-color="#B8311B" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. 圆角印章底板 -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#topGlow)" />
+  <rect x="31" y="31" width="450" height="450" rx="105" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2.5" />
+
+  <!-- 2. 后层居中对称阶梯叠票（体现批量多票，且不遮挡左右裁切缺口） -->
+  <rect x="164" y="102" width="184" height="90" rx="22" fill="#FFFFFF" fill-opacity="0.28" />
+  <rect x="140" y="122" width="232" height="94" rx="24" fill="#FFFFFF" fill-opacity="0.46" />
+
+  <!-- 3. 前层主票据（带对称半圆裁切缺口，视觉黄金居中） -->
+  <g filter="url(#paperShadow)">
+    <path
+      d="M144 146 H368 C383.464 146 396 158.536 396 174 V252 C382.745 252 372 262.745 372 276 C372 289.255 382.745 300 396 300 V376 C396 391.464 383.464 404 368 404 H144 C128.536 404 116 391.464 116 376 V300 C129.255 300 140 289.255 140 276 C140 262.745 129.255 252 116 252 V174 C116 158.536 128.536 146 144 146 Z"
+      fill="url(#paperGrad)"
+    />
+  </g>
+
+  <!-- 4. 上半票面：财务靛青票头 + 红印胶囊 + 明细排版线 -->
+  <rect x="156" y="182" width="126" height="20" rx="10" fill="url(#indigoGrad)" />
+  <rect x="304" y="182" width="52" height="20" rx="10" fill="#DF5739" fill-opacity="0.20" />
+  <circle cx="330" cy="192" r="5" fill="#C84329" />
+
+  <rect x="156" y="220" width="200" height="12" rx="6" fill="#CBD5E1" />
+  <rect x="156" y="242" width="142" height="12" rx="6" fill="#E2E8F0" />
+
+  <!-- 5. 中部虚线裁剪分割线 -->
+  <line
+    x1="154"
+    y1="276"
+    x2="358"
+    y2="276"
+    stroke="#94A3B8"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-dasharray="10 12"
+  />
+
+  <!-- 6. 下半票面：第二联拼版条纹 + 核验通过圆印 -->
+  <rect x="156" y="308" width="114" height="14" rx="7" fill="#1E4B8F" fill-opacity="0.80" />
+  <rect x="156" y="334" width="96" height="12" rx="6" fill="#CBD5E1" />
+  <rect x="156" y="358" width="70" height="12" rx="6" fill="#E2E8F0" />
+
+  <!-- 印章核验徽记 -->
+  <circle cx="326" cy="340" r="35" fill="url(#stampGrad)" />
+  <circle cx="326" cy="340" r="28" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="2" />
+  <path
+    d="M312.5 340.5 L322 350 L341 330.5"
+    stroke="#FFFFFF"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

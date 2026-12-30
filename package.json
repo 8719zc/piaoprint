@@ -1,0 +1,67 @@
+{
+  "name": "piaoprint",
+  "productName": "票印通",
+  "version": "1.1.2",
+  "author": "票印通",
+  "description": "票印通 — 批量发票混合导入、智能识别查重、WPS 风格拼版美化与一键打印工具",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
+    "start": "npm run build:renderer && npm run build:electron && electron .",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pack": "node scripts/dist-win.mjs dir",
+    "dist:win": "node scripts/dist-win.mjs win"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "lucide-vue-next": "^0.511.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^5.2.133",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.3",
+    "vitest": "^3.1.2",
+    "vue-tsc": "^2.2.8"
+  },
+  "build": {
+    "appId": "com.piaoprint.desktop",
+    "productName": "票印通",
+    "compression": "normal",
+    "artifactName": "${productName}-v${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release/v${version}"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "票印通",
+      "artifactName": "${productName}-v${version}-Setup-${arch}.${ext}"
+    }
+  }
+}
